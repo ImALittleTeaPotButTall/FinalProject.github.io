@@ -1,477 +1,403 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jewel Heist — Hide &amp; Seek</title>
 
-<title>Jewelry Heist 8 - Hide & Seek</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: #100b0b;
+      color: #f5e4ce;
+      font-family: Georgia, "Times New Roman", serif;
+    }
 
-body {
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
-    background: radial-gradient(
-        ellipse at 75% 35%,
-        #39251f,
-        #140e12 55%,
-        #050407
-    );
-    color: white;
-}
+    .home {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 73% 43%, #69452e 0, transparent 36%),
+        linear-gradient(90deg, #10090a 0%, #21120f 48%, #08080b 100%);
+    }
 
-.home-screen {
-    min-height: 100vh;
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(
+    /* Tall, glowing windows behind the stage */
+    .windows {
+      position: absolute;
+      inset: 0 0 12% 27%;
+      display: flex;
+      justify-content: space-around;
+      opacity: .8;
+      background: repeating-linear-gradient(
         90deg,
-        rgba(0,0,0,.85),
-        rgba(0,0,0,.25),
-        rgba(0,0,0,.65)
-    );
-}
+        transparent 0 16%,
+        rgba(5, 6, 10, .9) 16.3% 17.2%
+      );
+    }
 
-.windows {
-    position: absolute;
-    inset: 0 0 0 30%;
-    display: flex;
-    justify-content: space-around;
-    opacity: .35;
-}
+    .window {
+      position: relative;
+      width: 17%;
+      height: 75%;
+      border: 3px solid rgba(126, 91, 62, .72);
+      border-bottom: 0;
+      border-radius: 90px 90px 0 0;
+      background:
+        linear-gradient(90deg, transparent 48%, rgba(120, 81, 52, .45) 49% 51%, transparent 52%),
+        linear-gradient(0deg, #171012, #302019 55%, #10131b);
+      box-shadow: inset 0 0 32px rgba(235, 159, 83, .24);
+    }
 
-.window {
-    width: 18%;
-    height: 65vh;
-    border: 5px solid #49352f;
-    border-radius: 100px 100px 0 0;
-    background: linear-gradient(
-        #10121d,
-        #33231e,
-        #09080c
-    );
-    box-shadow: inset 0 0 30px #9b5b35;
-}
+    .window::after {
+      position: absolute;
+      inset: 50% 0 auto;
+      height: 3px;
+      background: rgba(126, 91, 62, .65);
+      content: "";
+    }
 
-.curtain {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 14%;
-    height: 100%;
-    background: linear-gradient(
+    .curtain {
+      position: absolute;
+      z-index: 3;
+      inset: 0 auto 0 0;
+      width: 15%;
+      background: repeating-linear-gradient(
         90deg,
-        #240006,
-        #790b18,
-        #260006
-    );
-    clip-path: polygon(0 0,100% 0,80% 100%,0 100%);
-}
+        #29050b 0 12px,
+        #590a14 14px 23px,
+        #30050c 27px 38px
+      );
+      clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+      box-shadow: 12px 0 32px rgba(0, 0, 0, .8);
+    }
 
-.title {
-    position: absolute;
-    top: 7%;
-    left: 13%;
-    z-index: 2;
-}
+    .curtain::after {
+      position: absolute;
+      inset: 0 0 0 66%;
+      background: linear-gradient(90deg, transparent, rgba(0, 0, 0, .56));
+      content: "";
+    }
 
-.title h1 {
-    font-size: clamp(35px, 7vw, 105px);
-    font-weight: 900;
-    letter-spacing: 3px;
-    color: #f1dfc9;
-    text-shadow: 5px 5px 0 #130b0c;
-}
+    .brand {
+      position: absolute;
+      z-index: 5;
+      top: 6%;
+      left: 13%;
+      text-transform: uppercase;
+      text-shadow: 3px 4px 2px #090506;
+    }
 
-.title h1 span {
-    color: #a90019;
-}
+    .brand h1 {
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: clamp(42px, 8vw, 100px);
+      line-height: .83;
+      letter-spacing: 2px;
+    }
 
-.subtitle {
-    font-size: clamp(30px, 5vw, 75px);
-    color: #b60020;
-    font-weight: 900;
-    font-style: italic;
-    transform: rotate(-5deg);
-    text-shadow: 3px 3px 0 #080406;
-}
+    .brand h1 span {
+      color: #a91420;
+    }
 
-.crew {
-    position: absolute;
-    top: 42%;
-    left: 29%;
-    width: 46%;
-    height: 33%;
-    display: flex;
-    justify-content: space-around;
-    align-items: flex-end;
-}
+    .brand p {
+      margin: 10px 0 0 15px;
+      color: #bd1726;
+      font-size: clamp(25px, 4vw, 53px);
+      font-style: italic;
+      font-weight: bold;
+      line-height: 1;
+      transform: rotate(-5deg);
+    }
 
-.person {
-    width: 10%;
-    height: 90%;
-    background: linear-gradient(
-        90deg,
-        #050405,
-        #242020,
-        #050405
-    );
-    border-radius: 45% 45% 10% 10%;
-    position: relative;
-    filter: drop-shadow(0 0 8px black);
-}
+    /* Simple silhouettes for the crew */
+    .crew {
+      position: absolute;
+      z-index: 2;
+      bottom: 23%;
+      left: 30%;
+      display: flex;
+      width: 43%;
+      height: 35%;
+      align-items: flex-end;
+      justify-content: space-around;
+    }
 
-.person::before {
-    content: "";
-    position: absolute;
-    width: 65%;
-    height: 24%;
-    background: #171113;
-    border-radius: 50%;
-    top: -20%;
-    left: 17%;
-}
+    .thief {
+      position: relative;
+      width: 8%;
+      height: 70%;
+      border-radius: 45% 45% 8% 8%;
+      background: linear-gradient(90deg, #050506, #211819 48%, #070607);
+      filter: drop-shadow(0 0 7px #050505);
+    }
 
-.person:first-child {
-    background: linear-gradient(
-        90deg,
-        #210008,
-        #710c1c,
-        #210008
-    );
-}
+    .thief:nth-child(2n) {
+      height: 82%;
+    }
 
-.diamond-case {
-    position: absolute;
-    right: 3%;
-    top: 23%;
-    width: 22%;
-    height: 46%;
-    border: 3px solid #9c7956;
-    background: rgba(255,255,255,.035);
-    box-shadow: 0 0 35px #a87943;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+    .thief:nth-child(3n) {
+      height: 64%;
+    }
 
-.diamond {
-    font-size: clamp(65px, 9vw, 130px);
-    color: #f4e4ff;
-    text-shadow: 0 0 20px #d6a5ff,
-                 0 0 45px #b78aff;
-}
+    .thief:first-child {
+      background: linear-gradient(90deg, #28060a, #76101c 48%, #25060a);
+    }
 
-.instructions {
-    position: absolute;
-    left: 5%;
-    bottom: 5%;
-    width: 26%;
-    padding: 25px;
-    background: #e4d3bb;
-    color: #171011;
-    transform: rotate(-3deg);
-    box-shadow: 0 10px 25px black;
-}
+    .thief::before {
+      position: absolute;
+      top: -19%;
+      left: 18%;
+      width: 64%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #171113;
+      content: "";
+    }
 
-.instructions h2 {
-    color: #950c20;
-    font-size: 25px;
-    margin-bottom: 15px;
-    border-bottom: 2px solid #9b1425;
-    padding-bottom: 10px;
-}
+    /* Lit display case */
+    .display-case {
+      position: absolute;
+      z-index: 2;
+      top: 23%;
+      right: 7%;
+      display: grid;
+      width: 21%;
+      height: 45%;
+      place-items: center;
+      border: 2px solid #aa8155;
+      background: rgba(10, 9, 12, .48);
+      box-shadow: 0 0 30px rgba(220, 156, 81, .38), inset 0 0 22px rgba(215, 171, 120, .15);
+    }
 
-.instructions p {
-    font-size: clamp(12px, 1.3vw, 18px);
-    line-height: 1.5;
-    margin: 15px 0;
-}
+    .display-case::before {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(244, 211, 167, .22);
+      content: "";
+    }
 
-.play-container {
-    position: absolute;
-    bottom: 10%;
-    left: 52%;
-    transform: translateX(-50%);
-    z-index: 5;
-}
+    .diamond {
+      color: #f1e4ff;
+      font-family: Arial, sans-serif;
+      font-size: clamp(58px, 9vw, 118px);
+      text-shadow: 0 0 14px #dfbaff, 0 0 36px #a76ce0;
+    }
 
-.play-button {
-    width: clamp(200px, 30vw, 490px);
-    padding: 20px;
-    font-size: clamp(30px, 4vw, 60px);
-    font-weight: bold;
-    letter-spacing: 5px;
-    color: #f4e6d5;
-    background: linear-gradient(
-        135deg,
-        #a50019,
-        #5c000e
-    );
-    border: 3px solid #e1bd91;
-    cursor: pointer;
-    box-shadow: 0 0 25px rgba(170,0,25,.5);
-    transition: .3s;
-}
+    .rope {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 12%;
+      width: 25%;
+      height: 16%;
+      border-bottom: 3px solid #8e1720;
+      border-radius: 0 0 50% 50%;
+    }
 
-.play-button:hover {
-    transform: scale(1.06);
-    background: #c00024;
-}
+    .post {
+      position: absolute;
+      z-index: 3;
+      right: 5%;
+      bottom: 11%;
+      width: 12px;
+      height: 18%;
+      background: linear-gradient(90deg, #654321, #d2a15f, #543817);
+    }
 
-.floor {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 16%;
-    background: linear-gradient(
-        transparent,
-        #241513
-    );
-    border-top: 2px solid #69412e;
-    pointer-events: none;
-}
-
-/* GAME SCREEN */
-
-.game-screen {
-    display: none;
-    min-height: 100vh;
-    padding: 30px 20px;
-    text-align: center;
-    background: radial-gradient(
-        ellipse at center,
-        #39251f,
-        #080609
-    );
-}
-
-.game-screen h1 {
-    color: #f1dfc9;
-    font-size: clamp(30px, 5vw, 55px);
-    margin-bottom: 15px;
-}
-
-.game-screen p {
-    font-size: 18px;
-    margin: 15px;
-}
-
-.game-board {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
-    width: min(90vw, 480px);
-    margin: 30px auto;
-}
-
-.square {
-    aspect-ratio: 1;
-    background: #422a24;
-    border: 2px solid #b18a61;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 25px;
-    transition: .2s;
-}
-
-.square:hover {
-    background: #75422f;
-}
-
-.square.selected {
-    background: #8d1427;
-}
-
-.back-button {
-    padding: 12px 25px;
-    background: #920019;
-    color: white;
-    border: 2px solid #e1bd91;
-    font-size: 18px;
-    cursor: pointer;
-    margin-top: 15px;
-}
-
-@media(max-width:700px) {
-    .title {
-        left: 5%;
-        top: 5%;
+    .post::before {
+      position: absolute;
+      top: -7px;
+      left: -5px;
+      width: 22px;
+      height: 10px;
+      border-radius: 50%;
+      background: #c99a5c;
+      content: "";
     }
 
     .instructions {
-        left: 4%;
-        width: 42%;
-        padding: 12px;
+      position: absolute;
+      z-index: 6;
+      bottom: 8%;
+      left: 6%;
+      width: min(280px, 28%);
+      padding: 18px 20px;
+      color: #281817;
+      background: #e6c9a5;
+      box-shadow: 0 8px 24px #000;
+      transform: rotate(-5deg);
     }
 
     .instructions h2 {
-        font-size: 17px;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid #8c1c20;
+      color: #8c1c20;
+      font-size: clamp(16px, 2vw, 22px);
+      text-transform: uppercase;
     }
 
-    .diamond-case {
-        right: 3%;
+    .instructions p {
+      margin: 9px 0;
+      font-family: Arial, sans-serif;
+      font-size: clamp(12px, 1.4vw, 16px);
+      line-height: 1.35;
+    }
+
+    .play {
+      position: absolute;
+      z-index: 7;
+      bottom: 11%;
+      left: 53%;
+      width: clamp(180px, 27vw, 340px);
+      padding: 10px 24px;
+      border: 2px solid #e6bd84;
+      color: #f8e5c7;
+      background: linear-gradient(#a91d25, #610b12);
+      box-shadow: 0 0 22px rgba(174, 24, 34, .55), 0 5px 12px #080506;
+      cursor: pointer;
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: clamp(28px, 4vw, 48px);
+      letter-spacing: 7px;
+      transform: translateX(-50%);
+    }
+
+    .play:hover {
+      background: linear-gradient(#c12a30, #7d111a);
+      transform: translateX(-50%) scale(1.04);
+    }
+
+    .floor {
+      position: absolute;
+      z-index: 1;
+      inset: auto 0 0;
+      height: 22%;
+      border-top: 2px solid rgba(168, 112, 69, .65);
+      background:
+        linear-gradient(180deg, rgba(36, 20, 17, .3), #100a0c 75%),
+        repeating-linear-gradient(90deg, transparent 0 120px, rgba(162, 111, 73, .08) 121px 123px);
+    }
+
+    @media (max-width: 650px) {
+      .brand {
+        top: 7%;
+        left: 7%;
+      }
+
+      .curtain {
+        width: 11%;
+      }
+
+      .windows {
+        left: 15%;
+      }
+
+      .crew {
+        bottom: 29%;
+        left: 30%;
+        width: 55%;
+        height: 27%;
+      }
+
+      .display-case {
+        top: 34%;
+        right: 5%;
+        width: 25%;
+        height: 33%;
+      }
+
+      .instructions {
+        bottom: 5%;
+        left: 4%;
+        width: 42%;
+        padding: 12px;
+      }
+
+      .play {
+        bottom: 9%;
+        left: 70%;
+        width: 38%;
+        padding: 9px 10px;
+        letter-spacing: 4px;
+      }
+
+      .rope {
         width: 30%;
+      }
     }
 
-    .crew {
-        left: 40%;
-        width: 48%;
-    }
+    @media (max-width: 390px) {
+      .brand h1 {
+        font-size: 39px;
+      }
 
-    .play-container {
-        left: 65%;
-        bottom: 12%;
+      .brand p {
+        font-size: 25px;
+      }
+
+      .instructions p {
+        font-size: 11px;
+      }
+
+      .display-case {
+        top: 37%;
+        height: 29%;
+      }
     }
-}
-</style>
+  </style>
 </head>
 
 <body>
-
-<!-- HOME SCREEN -->
-
-<div class="home-screen" id="home">
-
-    <div class="windows">
-        <div class="window"></div>
-        <div class="window"></div>
-        <div class="window"></div>
-        <div class="window"></div>
+  <main class="home" aria-label="Jewel Heist home screen">
+    <div class="windows" aria-hidden="true">
+      <div class="window"></div>
+      <div class="window"></div>
+      <div class="window"></div>
+      <div class="window"></div>
     </div>
 
-    <div class="curtain"></div>
+    <div class="curtain" aria-hidden="true"></div>
 
-    <div class="title">
-        <h1>JEWELRY HEIST <span>8</span></h1>
-        <div class="subtitle">HIDE & SEEK</div>
+    <header class="brand">
+      <h1>JEWEL <span>HEIST</span></h1>
+      <p>Hide &amp; Seek</p>
+    </header>
+
+    <div class="crew" aria-hidden="true">
+      <div class="thief"></div>
+      <div class="thief"></div>
+      <div class="thief"></div>
+      <div class="thief"></div>
+      <div class="thief"></div>
+      <div class="thief"></div>
+      <div class="thief"></div>
+      <div class="thief"></div>
     </div>
 
-    <div class="crew">
-        <div class="person"></div>
-        <div class="person"></div>
-        <div class="person"></div>
-        <div class="person"></div>
-        <div class="person"></div>
-        <div class="person"></div>
-        <div class="person"></div>
-        <div class="person"></div>
+    <div class="display-case" aria-label="A sparkling diamond in a display case">
+      <span class="diamond" aria-hidden="true">◇</span>
     </div>
 
-    <div class="diamond-case">
-        <div class="diamond">💎</div>
-    </div>
+    <div class="rope" aria-hidden="true"></div>
+    <div class="post" aria-hidden="true"></div>
 
-    <div class="instructions">
-        <h2>HOW TO PLAY:</h2>
-        <p>▦ Pick a square to hide!</p>
-        <p>👟 Try to stay away from the seeker!</p>
-        <p>💀 If the seeker gets within 1 square of you, you lose!</p>
-    </div>
+    <section class="instructions">
+      <h2>How to play</h2>
+      <p>▦ Pick a square to hide.</p>
+      <p>👟 Stay away from the seeker.</p>
+      <p>💀 If the seeker gets too close, you lose!</p>
+    </section>
 
-    <div class="play-container">
-        <button class="play-button" onclick="startGame()">
-            PLAY
-        </button>
-    </div>
+    <button class="play" type="button">PLAY</button>
 
-    <div class="floor"></div>
-
-</div>
-
-<!-- GAME SCREEN -->
-
-<div class="game-screen" id="game">
-
-    <h1>💎 THE HEIST BEGINS 💎</h1>
-
-    <p id="message">
-        Choose a square to hide!
-    </p>
-
-    <p id="status">
-        Find a hiding spot before the seeker finds you.
-    </p>
-
-    <div class="game-board" id="board"></div>
-
-    <button class="back-button" onclick="goHome()">
-        BACK TO HOME
-    </button>
-
-</div>
-
-<script>
-
-let gameOver = false;
-
-function startGame() {
-
-    document.getElementById("home").style.display = "none";
-    document.getElementById("game").style.display = "block";
-
-    gameOver = false;
-
-    document.getElementById("message").textContent =
-        "Choose a square to hide!";
-
-    document.getElementById("status").textContent =
-        "Pick your hiding spot carefully.";
-
-    createBoard();
-}
-
-function createBoard() {
-
-    const board = document.getElementById("board");
-
-    board.innerHTML = "";
-
-    for (let i = 0; i < 36; i++) {
-
-        const square = document.createElement("button");
-
-        square.className = "square";
-        square.textContent = "▦";
-
-        square.addEventListener("click", function() {
-            chooseSquare(square);
-        });
-
-        board.appendChild(square);
-    }
-}
-
-function chooseSquare(square) {
-
-    if (gameOver) return;
-
-    gameOver = true;
-
-    square.classList.add("selected");
-    square.textContent = "🕵️";
-
-    document.getElementById("message").textContent =
-        "You found a hiding spot!";
-
-    document.getElementById("status").textContent =
-        "Your hiding spot is selected. More gameplay is coming soon!";
-}
-
-function goHome() {
-
-    document.getElementById("game").style.display = "none";
-    document.getElementById("home").style.display = "block";
-
-    gameOver = false;
-}
-
-</script>
-
+    <div class="floor" aria-hidden="true"></div>
+  </main>
 </body>
 </html>
