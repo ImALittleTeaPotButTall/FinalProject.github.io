@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jewelry Heist - Hide & Seek</title>
+
+<title>Jewelry Heist 8 - Hide & Seek</title>
 
 <style>
 * {
@@ -13,30 +14,28 @@
 }
 
 body {
-    height: 100vh;
-    overflow: hidden;
+    min-height: 100vh;
     font-family: Arial, sans-serif;
-    background:
-      radial-gradient(ellipse at 75% 35%,
-      #39251f 0%, #140e12 45%, #050407 100%);
+    background: radial-gradient(
+        ellipse at 75% 35%,
+        #39251f,
+        #140e12 55%,
+        #050407
+    );
     color: white;
 }
 
-/* Main screen */
-
 .home-screen {
-    width: 100%;
-    height: 100vh;
+    min-height: 100vh;
     position: relative;
     overflow: hidden;
-    background:
-      linear-gradient(90deg,
-      rgba(0,0,0,.85),
-      rgba(0,0,0,.25),
-      rgba(0,0,0,.65));
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.85),
+        rgba(0,0,0,.25),
+        rgba(0,0,0,.65)
+    );
 }
-
-/* Museum windows */
 
 .windows {
     position: absolute;
@@ -48,18 +47,16 @@ body {
 
 .window {
     width: 18%;
-    height: 65%;
+    height: 65vh;
     border: 5px solid #49352f;
     border-radius: 100px 100px 0 0;
     background: linear-gradient(
-      #10121d,
-      #33231e,
-      #09080c
+        #10121d,
+        #33231e,
+        #09080c
     );
     box-shadow: inset 0 0 30px #9b5b35;
 }
-
-/* Red curtains */
 
 .curtain {
     position: absolute;
@@ -68,16 +65,13 @@ body {
     width: 14%;
     height: 100%;
     background: linear-gradient(
-      90deg,
-      #240006,
-      #790b18,
-      #260006
+        90deg,
+        #240006,
+        #790b18,
+        #260006
     );
     clip-path: polygon(0 0,100% 0,80% 100%,0 100%);
-    box-shadow: 10px 0 40px black;
 }
-
-/* Game title */
 
 .title {
     position: absolute;
@@ -87,7 +81,7 @@ body {
 }
 
 .title h1 {
-    font-size: clamp(42px, 7vw, 105px);
+    font-size: clamp(35px, 7vw, 105px);
     font-weight: 900;
     letter-spacing: 3px;
     color: #f1dfc9;
@@ -99,15 +93,13 @@ body {
 }
 
 .subtitle {
-    font-size: clamp(35px, 5vw, 75px);
+    font-size: clamp(30px, 5vw, 75px);
     color: #b60020;
     font-weight: 900;
     font-style: italic;
     transform: rotate(-5deg);
     text-shadow: 3px 3px 0 #080406;
 }
-
-/* Heist crew */
 
 .crew {
     position: absolute;
@@ -124,11 +116,14 @@ body {
     width: 10%;
     height: 90%;
     background: linear-gradient(
-      90deg, #050405, #242020, #050405
+        90deg,
+        #050405,
+        #242020,
+        #050405
     );
     border-radius: 45% 45% 10% 10%;
     position: relative;
-    filter: drop-shadow(0 0 8px #000);
+    filter: drop-shadow(0 0 8px black);
 }
 
 .person::before {
@@ -143,10 +138,13 @@ body {
 }
 
 .person:first-child {
-    background: linear-gradient(90deg,#210008,#710c1c,#210008);
+    background: linear-gradient(
+        90deg,
+        #210008,
+        #710c1c,
+        #210008
+    );
 }
-
-/* Diamond display */
 
 .diamond-case {
     position: absolute;
@@ -169,8 +167,6 @@ body {
                  0 0 45px #b78aff;
 }
 
-/* Instructions */
-
 .instructions {
     position: absolute;
     left: 5%;
@@ -185,8 +181,8 @@ body {
 
 .instructions h2 {
     color: #950c20;
-    font-size: 27px;
-    margin-bottom: 22px;
+    font-size: 25px;
+    margin-bottom: 15px;
     border-bottom: 2px solid #9b1425;
     padding-bottom: 10px;
 }
@@ -197,8 +193,6 @@ body {
     margin: 15px 0;
 }
 
-/* Play button */
-
 .play-container {
     position: absolute;
     bottom: 10%;
@@ -208,14 +202,16 @@ body {
 }
 
 .play-button {
-    width: clamp(230px, 30vw, 490px);
+    width: clamp(200px, 30vw, 490px);
     padding: 20px;
     font-size: clamp(30px, 4vw, 60px);
     font-weight: bold;
     letter-spacing: 5px;
     color: #f4e6d5;
     background: linear-gradient(
-      135deg, #a50019, #5c000e
+        135deg,
+        #a50019,
+        #5c000e
     );
     border: 3px solid #e1bd91;
     cursor: pointer;
@@ -226,10 +222,7 @@ body {
 .play-button:hover {
     transform: scale(1.06);
     background: #c00024;
-    box-shadow: 0 0 40px #a90025;
 }
-
-/* Floor reflection */
 
 .floor {
     position: absolute;
@@ -237,13 +230,73 @@ body {
     width: 100%;
     height: 16%;
     background: linear-gradient(
-      transparent, #241513
+        transparent,
+        #241513
     );
     border-top: 2px solid #69412e;
     pointer-events: none;
 }
 
-/* Responsive layout */
+/* GAME SCREEN */
+
+.game-screen {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 20px;
+    text-align: center;
+    background: radial-gradient(
+        ellipse at center,
+        #39251f,
+        #080609
+    );
+}
+
+.game-screen h1 {
+    color: #f1dfc9;
+    font-size: clamp(30px, 5vw, 55px);
+    margin-bottom: 15px;
+}
+
+.game-screen p {
+    font-size: 18px;
+    margin: 15px;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    width: min(90vw, 480px);
+    margin: 30px auto;
+}
+
+.square {
+    aspect-ratio: 1;
+    background: #422a24;
+    border: 2px solid #b18a61;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 25px;
+    transition: .2s;
+}
+
+.square:hover {
+    background: #75422f;
+}
+
+.square.selected {
+    background: #8d1427;
+}
+
+.back-button {
+    padding: 12px 25px;
+    background: #920019;
+    color: white;
+    border: 2px solid #e1bd91;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 15px;
+}
 
 @media(max-width:700px) {
     .title {
@@ -281,7 +334,9 @@ body {
 
 <body>
 
-<div class="home-screen">
+<!-- HOME SCREEN -->
+
+<div class="home-screen" id="home">
 
     <div class="windows">
         <div class="window"></div>
@@ -314,20 +369,13 @@ body {
 
     <div class="instructions">
         <h2>HOW TO PLAY:</h2>
-
         <p>▦ Pick a square to hide!</p>
-
-        <p>👟 As the seeker gets closer,
-        you can move around.</p>
-
-        <p>💀 If they catch you within
-        <b>1 square</b> of them in any
-        direction, you die!</p>
+        <p>👟 Try to stay away from the seeker!</p>
+        <p>💀 If the seeker gets within 1 square of you, you lose!</p>
     </div>
 
     <div class="play-container">
-        <button class="play-button"
-        onclick="startGame()">
+        <button class="play-button" onclick="startGame()">
             PLAY
         </button>
     </div>
@@ -336,11 +384,93 @@ body {
 
 </div>
 
+<!-- GAME SCREEN -->
+
+<div class="game-screen" id="game">
+
+    <h1>💎 THE HEIST BEGINS 💎</h1>
+
+    <p id="message">
+        Choose a square to hide!
+    </p>
+
+    <p id="status">
+        Find a hiding spot before the seeker finds you.
+    </p>
+
+    <div class="game-board" id="board"></div>
+
+    <button class="back-button" onclick="goHome()">
+        BACK TO HOME
+    </button>
+
+</div>
+
 <script>
+
+let gameOver = false;
+
 function startGame() {
-    alert("The heist is about to begin!");
-    // Connect your actual game here.
+
+    document.getElementById("home").style.display = "none";
+    document.getElementById("game").style.display = "block";
+
+    gameOver = false;
+
+    document.getElementById("message").textContent =
+        "Choose a square to hide!";
+
+    document.getElementById("status").textContent =
+        "Pick your hiding spot carefully.";
+
+    createBoard();
 }
+
+function createBoard() {
+
+    const board = document.getElementById("board");
+
+    board.innerHTML = "";
+
+    for (let i = 0; i < 36; i++) {
+
+        const square = document.createElement("button");
+
+        square.className = "square";
+        square.textContent = "▦";
+
+        square.addEventListener("click", function() {
+            chooseSquare(square);
+        });
+
+        board.appendChild(square);
+    }
+}
+
+function chooseSquare(square) {
+
+    if (gameOver) return;
+
+    gameOver = true;
+
+    square.classList.add("selected");
+    square.textContent = "🕵️";
+
+    document.getElementById("message").textContent =
+        "You found a hiding spot!";
+
+    document.getElementById("status").textContent =
+        "Your hiding spot is selected. More gameplay is coming soon!";
+}
+
+function goHome() {
+
+    document.getElementById("game").style.display = "none";
+    document.getElementById("home").style.display = "block";
+
+    gameOver = false;
+}
+
 </script>
 
 </body>
